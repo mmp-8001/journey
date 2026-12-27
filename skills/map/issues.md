@@ -1,8 +1,8 @@
 # Issues
 
-Someone opens the issue in a fresh session, with none of this run in view, and hands it to impeccable. So each issue stands alone, holds one problem on one screen or flow, and says what is wrong without saying how to fix it.
+Someone opens the issue in a fresh session, with none of this run in view, and hands it to impeccable. So each issue stands alone, holds one problem, and says what is wrong without saying how to fix it. It covers one screen or flow, unless the problem is a cause shared by several stages: then it names every screen the cause shows up on.
 
-Follow the tracker rules in `docs/journeys/product.md`, and search open issues for the same problem first. With `tracker: files`, write the same text to `docs/journeys/<person>/issues/<n>-<slug>.md`, and point the first line at that path.
+Follow the tracker rules in `docs/journeys/product.md`, and search open issues for the same problem first. With `tracker: files`, write the same text to `docs/journeys/<person>/issues/<n>-<slug>.md`, and point the first line at that path. Start the file with `status: open` in frontmatter, and tell the user to set it to `closed` once fixed: a refresh looks for that.
 
 ## A UX problem
 
@@ -13,6 +13,7 @@ Title: what goes wrong for them, in one line. Body:
 
 **Who and when**: the parent, stage 3, "the form is due tomorrow"
 **Grade**: P1, daily
+**Ideas**: docs/journeys/parent/ideas.md, "A half-filled form looks the same as a sent one"
 
 ## What happens now
 
@@ -50,6 +51,10 @@ The command is a hint. Choose it by what is wrong:
 | Too much at once                  | `distill` |
 | They look in the wrong place      | `layout`  |
 | The steps or the order do not fit | `shape`   |
+| One cause across several stages   | `shape`   |
+| The user chose an idea            | `shape`   |
+
+When the user chose an idea, have the command read its section too, and say in it whether what the idea needs has been tested. With no idea chosen, leave the **Ideas** line out.
 
 `shape` only plans. When you choose it, add a line under the command: "Approve its plan, then ask impeccable to build it."
 
@@ -61,4 +66,4 @@ A crash, a wrong number or lost data. No impeccable line and no grade: the steps
 
 ## Before you file it
 
-Read it as someone who has seen nothing else. Every path opens, no interviewee can be recognised, and nothing in it is a design.
+Read it as someone who has seen nothing else. Every path opens, no interviewee can be recognised, and nothing in it is a design or an idea: those stay behind the link.

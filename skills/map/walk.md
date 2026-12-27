@@ -4,7 +4,7 @@ You use the app as this person would, and write down what happens. It finds wher
 
 ## Set up
 
-- Start the app as `docs/journeys/product.md` says. If it will not start, tell the user what failed and stop the walk: `walked_on` says "not walked", and the map stays `doc` and `guess`.
+- Start the app as `docs/journeys/product.md` says. If it will not start, tell the user what failed and stop the walk: `walked_on` says "not walked", `commit` stays empty, and the map stays `doc` and `guess`.
 - **Reset only a throwaway copy**: an emulator, a fresh browser profile, a local database. Prove it is one with the check `product.md` gives, each time, before the reset. Never reset a real phone, a shared server or anything live. If the copy already holds data, ask first.
 - Invent every name, number and address. Send no real message and make no real payment: look at the last screen before it, and go back. What you could not reach stays `doc`.
 

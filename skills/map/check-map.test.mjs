@@ -8,13 +8,23 @@ import { test } from 'node:test';
 const script = join(import.meta.dirname, 'check-map.mjs');
 const COLOUR = { user: '4', app: '5', doc: '3', guess: '1' };
 
-function check({ cards, edges = [], vault = 'docs' }) {
+const group = {
+  id: 'g-problems',
+  type: 'group',
+  label: 'Problems',
+  x: 0,
+  y: 1000,
+  width: 4800,
+  height: 400,
+};
+
+function check({ cards, edges = [], vault = 'docs', groups = [group] }) {
   const repo = mkdtempSync(join(tmpdir(), 'journey-'));
   const dir = join(repo, 'docs/journeys/x');
   try {
     for (const d of ['screens', 'interviews'])
       mkdirSync(join(dir, d), { recursive: true });
-    for (const f of ['screens/1.png', 'interviews/p1.md', '../../prd.md'])
+    for (const f of ['screens/1.png', 'interviews/p1.md', 'interviews/p2.md', '../../prd.md'])
       writeFileSync(join(dir, f), '');
     writeFileSync(
       join(dir, '../product.md'),
@@ -29,7 +39,10 @@ function check({ cards, edges = [], vault = 'docs' }) {
       color: COLOUR[c.text?.match(/— (\w+)/)?.[1]],
       ...c,
     }));
-    writeFileSync(join(dir, 'map.canvas'), JSON.stringify({ nodes, edges }));
+    writeFileSync(
+      join(dir, 'map.canvas'),
+      JSON.stringify({ nodes: [...groups, ...nodes], edges }),
+    );
     const run = spawnSync(process.execPath, [script, dir], {
       encoding: 'utf8',
     });
@@ -38,10 +51,14 @@ function check({ cards, edges = [], vault = 'docs' }) {
     rmSync(repo, { recursive: true });
   }
 }
-const problem = (id, first) => ({ id, text: `**${first}**\nx\n\n— app: busy` });
+const problem = (id, first, evidence = 'app: busy') => ({
+  id,
+  y: 1100,
+  text: `**${first}**\nx\n\n— ${evidence}`,
+});
 const to = (...ids) =>
-  ids.map((id) => ({ id: `e-${id}`, fromNode: 'a', toNode: id }));
-const hurts = { id: 'a', text: 'A\n\n— user: p1' };
+  ids.map((id) => ({ id: `e-${id}`, fromNode: 's1-hurts-1', toNode: id }));
+const hurts = { id: 's1-hurts-1', text: 'A\n\n— user: p1' };
 
 test('a sound map passes, whichever folder is the vault', () => {
   const cards = [
@@ -68,6 +85,32 @@ test('a sound map passes, whichever folder is the vault', () => {
     }),
     'ok',
   );
+  for (const vault of ['"docs"', "'docs'"])
+    assert.equal(
+      check({ cards: [shot('journeys/x/screens/1.png')], vault }),
+      'ok',
+    );
+});
+
+test('refuses: no vault named, no Problems group', () => {
+  assert.match(check({ cards: [hurts], vault: '' }), /names no vault/);
+  assert.match(check({ cards: [hurts], groups: [] }), /no group labelled/);
+});
+
+test('on a tie, more people come first', () => {
+  const ranked = (first, second) =>
+    check({
+      cards: [
+        hurts,
+        problem('p', '1 · P1 · Often 3', first),
+        problem('q', '2 · P1 · Often 3', second),
+      ],
+      edges: to('p', 'q'),
+    });
+  assert.equal(ranked('user: p1, p2', 'user: p1'), 'ok');
+  assert.equal(ranked('user: p1', 'app: busy'), 'ok');
+  assert.match(ranked('user: p1', 'user: p1, p2'), /outranks p/);
+  assert.match(ranked('app: busy, offline', 'user: p1'), /outranks p/);
 });
 
 for (const [name, cards, edges, message] of [
@@ -80,7 +123,15 @@ for (const [name, cards, edges, message] of [
   ['dangling arrow', [hurts], to('zz'), /missing card zz/],
   ['overlap', [hurts, { ...hurts, id: 'b', x: 10 }], [], /overlaps/],
   ['same id twice', [hurts, hurts], [], /used twice/],
-  ['no arrow in', [problem('p', '1 · P0 · Often 1')], [], /no arrow leads/],
+  ['no arrow in', [problem('p', '1 · P0 · Often 1')], [], /no arrow from/],
+  [
+    'an arrow from a card that is not Hurts',
+    [{ ...hurts, id: 's1-does-1' }, problem('p', '1 · P0 · Often 1')],
+    [{ id: 'e', fromNode: 's1-does-1', toNode: 'p' }],
+    /no arrow from/,
+  ],
+  ['a problem with no rank', [hurts, problem('p', 'P1 · Often 3')], to('p'), /first line/],
+  ['Solved with no grade', [hurts, problem('p', 'Solved')], to('p'), /first line/],
   ['P3', [hurts, problem('p', '1 · P3 · Often 1')], to('p'), /first line/],
   [
     'a guess ranked as a problem',
