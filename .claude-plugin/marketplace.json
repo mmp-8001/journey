@@ -1,0 +1,12 @@
+{
+  "name": "journey",
+  "description": "User journey maps that end in issues ready to design.",
+  "owner": { "name": "mmp-8001" },
+  "plugins": [
+    {
+      "name": "journey",
+      "description": "Map one person's journey through a product and turn its worst moments into issues.",
+      "source": "./"
+    }
+  ]
+}
