@@ -52,13 +52,15 @@ With no argument, ask which person. Then let the folder choose the part:
 
 Read the docs `product.md` names, and any other that touches this person. Use the product's own words. Treat every doc as a claim: they often disagree.
 
-Write `persona.md` in the shape [`map-format.md`](map-format.md) gives. One person, one goal, a start before the app and an end at the habit or the drop-off.
+Write `persona.md` in the shape [`map-format.md`](map-format.md) gives. One person, one goal: what they want from the whole product, not the first need a doc lists. A start before the app and an end at the habit or the drop-off.
 
 Done when every field is filled and carries its evidence, and every place two docs disagree about this person is listed under **Open questions**.
 
 ### 2. Stages
 
-Name 5 to 7 stages as things that happen in this person's life, in their words: "a client leaves without paying", not "Clients tab". At least one stage happens outside the app.
+Name 5 to 7 stages as things that happen in this person's life, in their words: "a form comes home in the school bag", not "Forms tab". At least one stage happens outside the app.
+
+Show the user the goal, the stages, and any need in the docs that no stage covers. Wait for their yes before writing the map.
 
 Write `map.canvas` from [`map-format.md`](map-format.md), leaving the screenshot row for the walk, then run the check from the repo root:
 
@@ -66,7 +68,7 @@ Write `map.canvas` from [`map-format.md`](map-format.md), leaving the screenshot
 node "${CLAUDE_PLUGIN_ROOT}/skills/map/check-map.mjs" docs/journeys/<person>
 ```
 
-Done when the check passes and every stage has a **Does**, a **Thinks and feels** and a **Hurts** card. Fill **Works** and **Could be** only where there is something to say.
+Done when the check passes and every stage has a **Does** card. Fill the other rows only where there is something to say about this person: a `guess` that would fit someone in any other line of work is made specific or deleted.
 
 ### 3. Walk
 
@@ -78,15 +80,15 @@ Done when every stage that touches the app has an outcome from all three passes,
 
 Replace what the walk disproved, add what it found, and put one screenshot per stage in place. A `doc` or `guess` card the walk confirmed becomes `app`. Set `commit` and `walked_on` in `persona.md` now: by the time the interviews are in, nobody will know.
 
-Done when the check passes and no card contradicts what you saw.
+Done when the check passes and no card contradicts what you saw, or another card.
 
 ### 5. Interview guide
 
 Follow [`interview.md`](interview.md) to write `interview-guide.md`.
 
-Done when every `guess` card under **Thinks and feels** and **Hurts**, and every open question in `persona.md`, has a question or a task that would settle it.
+Done when every `guess` card under **Thinks and feels** and **Hurts**, and every open question in `persona.md`, has a question or a task that would settle it, or is listed at the end of the guide, for the user, under **Not settled by this round**.
 
-Set `status: waiting`. Tell the user what the walk found, worst first, and what to do next. A bug you saw needs no interview: offer it now, as a bug issue from [`issues.md`](issues.md).
+Set `status: waiting`. Tell the user what the walk found, worst first, and what to do next. A bug you saw needs no interview: offer it now, as a bug issue from [`issues.md`](issues.md), and put its number on its **Hurts** card.
 
 ## Part 2: Interviews
 

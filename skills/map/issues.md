@@ -9,9 +9,9 @@ Follow the tracker rules in `docs/journeys/product.md`, and search open issues f
 Title: what goes wrong for them, in one line. Body:
 
 ```markdown
-> `/impeccable clarify the appointment amount screen (apps/front/src/screens/appointment-amount.tsx). Read issue #123 with gh first, and keep what it says must stay.`
+> `/impeccable clarify the form signing screen (src/screens/sign-form.tsx). Read issue #123 with gh first, and keep what it says must stay.`
 
-**Who and when**: the nail artist, stage 5, "a client leaves without paying"
+**Who and when**: the parent, stage 3, "the form is due tomorrow"
 **Grade**: P1, daily
 
 ## What happens now
@@ -20,8 +20,8 @@ What they do, what the app does, and what it costs them.
 
 ## Evidence
 
-- `user`: p1 and p3 stopped here (docs/journeys/nail-artist/interviews/p1.md)
-- `app`: busy pass, docs/journeys/nail-artist/screens/5-pay.png
+- `user`: p1 and p3 stopped here (docs/journeys/parent/interviews/p1.md)
+- `app`: busy pass, docs/journeys/parent/screens/3-sign.png
 
 ## Must stay
 

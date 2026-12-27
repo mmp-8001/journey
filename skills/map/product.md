@@ -6,8 +6,8 @@ The one file that makes this skill fit a product. Write it once, from the repo: 
 ---
 vault: docs # the folder opened in Obsidian, from the repo root; "." for the root
 tracker: github # github, or files
-interviews: Persian # the language people are interviewed in
-source: apps/front/src packages # what to diff on a refresh
+interviews: Spanish # the language people are interviewed in
+source: src # what to diff on a refresh
 ---
 
 # <Product>
@@ -26,7 +26,7 @@ How to get back to a first day, and how to tell it is a throwaway copy before do
 
 ## Test data
 
-How to load a busy month: a seeder, an import, a restore file.
+How to load a busy month: a seeder, an import, a restore file, and how to remake it with fresh dates.
 
 ## Never
 

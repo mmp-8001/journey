@@ -18,7 +18,7 @@ Walk every stage that touches the app, in order, in each pass. Reset before each
 
 ## At each stage
 
-Read the persona first, then stay in it. Before touching a screen, say what this person expects to find and where they would tap. Then do that, even when you know a better way: a wrong tap is a finding.
+Read the persona first, then stay in it. Before touching a screen, say what this person expects to find and where they would tap. Then do that, even when you know a better way: a wrong tap of theirs is a finding. Tap by label, one tap at a time, and look at the screen after each.
 
 Note:
 
