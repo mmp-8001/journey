@@ -48,7 +48,7 @@ With no argument, ask which person. Then let the folder choose the part:
 | Folder                                          | Go to                                                                       |
 | ----------------------------------------------- | --------------------------------------------------------------------------- |
 | Missing, or `status: draft`                     | [Part 1](#part-1-draft), at the first step not yet done                     |
-| `status: waiting`, fewer than 3 `p` notes       | Say how many are in and stop. Go to Part 3 early only if the user says so   |
+| `status: waiting`, fewer than 3 `p` notes       | Say how many are in, point to `/journey:next`, and stop. Go to Part 3 early only if the user says so |
 | `status: waiting`, 3 or more `p` notes          | [Part 3](#part-3-finish)                                                    |
 | `status: finished`                              | [Refresh](#refresh), or Part 3 if there are notes the map does not cite yet |
 

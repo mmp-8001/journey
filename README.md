@@ -2,6 +2,8 @@
 
 A Claude Code plugin. `/journey:map <person>` maps how one person reaches one goal through your product, on an Obsidian canvas. It walks the running app, writes the interview guide, brings your interview notes in, offers ideas for the problems you pick, and ends in a few ranked issues you can hand to [impeccable](https://impeccable.style/docs/).
 
+Lost your place? `/journey:next` says where each map stands and the one thing to do next.
+
 ## Install
 
 ```sh
