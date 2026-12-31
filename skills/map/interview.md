@@ -1,6 +1,6 @@
 # The interview guide
 
-The user runs this alone with one person for 30 minutes, so `interview-guide.md` must work without you. Write what is said aloud in the interview language, plain and spoken, and the notes to the user in English beside it.
+The user runs this alone with one person for 30 minutes, or live with `/journey:interview`, which shows it step by step, so `interview-guide.md` must work without you. Write what is said aloud in the interview language, plain and spoken, and the notes to the user in English beside it.
 
 People describe what they mean to do, and do something else. So the guide has both halves: the talk finds the life around the app, and the tasks show the app in use.
 

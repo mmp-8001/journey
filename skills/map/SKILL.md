@@ -43,14 +43,14 @@ All of it lives in the product's repo, under `docs/journeys/`.
 
 If `docs/journeys/product.md` is missing, follow [`product.md`](product.md) first. Otherwise read it.
 
-With no argument, ask which person. Then let the folder choose the part:
+With no argument, ask which person. Then let the folder choose the part. A `p` note counts unless its frontmatter says `status: running` or `status: partial`:
 
-| Folder                                          | Go to                                                                       |
-| ----------------------------------------------- | --------------------------------------------------------------------------- |
-| Missing, or `status: draft`                     | [Part 1](#part-1-draft), at the first step not yet done                     |
-| `status: waiting`, fewer than 3 `p` notes       | Say how many are in, point to `/journey:next`, and stop. Go to Part 3 early only if the user says so |
-| `status: waiting`, 3 or more `p` notes          | [Part 3](#part-3-finish)                                                    |
-| `status: finished`                              | [Refresh](#refresh), or Part 3 if there are notes the map does not cite yet |
+| Folder                                            | Go to                                                                       |
+| ------------------------------------------------- | --------------------------------------------------------------------------- |
+| Missing, or `status: draft`                       | [Part 1](#part-1-draft), at the first step not yet done                     |
+| `status: waiting`, fewer than 3 `p` notes that count | Say how many are in, point to `/journey:next`, and stop. Go to Part 3 early only if the user says so |
+| `status: waiting`, 3 or more `p` notes that count | [Part 3](#part-3-finish)                                                    |
+| `status: finished`                                | [Refresh](#refresh), or Part 3 if there are notes the map does not cite yet |
 
 ## Part 1: Draft
 
@@ -100,15 +100,15 @@ Set `status: waiting`. Tell the user what the walk found, worst first, and what 
 
 ## Part 2: Interviews
 
-The user runs these, not you. Three people are enough to start. Tell them to leave the notes uncommitted until step 6 has checked them for private details. Never write a `p` note yourself or fill in what a person might have said.
+The user runs these with real people: live with `/journey:interview <person>`, which writes the note as they go, or alone from the guide. Three people are enough to start. Tell them to leave notes they write alone uncommitted until they have been checked for private details. Never write a `p` note here or fill in what a person might have said.
 
 ## Part 3: Finish
 
 ### 6. Bring the interviews in
 
-Read every note. If one holds a real name, a phone number or someone's private details, tell the user, and take them out before anything else. If `git log --all -- <note>` shows it was already committed, say that the detail is still in the history: rewriting that is their call.
+Read every note, `partial` ones too. If one is still `running`, `/journey:interview` closes it first. If one holds a real name, a phone number or someone's private details, tell the user, and take them out before anything else. If `git log --all -- <note>` shows it was already committed, say that the detail is still in the history: rewriting that is their call.
 
-Go through the notes finding by finding. Each one confirms a card, corrects it, or adds one, and becomes `user` evidence naming who (`user: p1, p3`). What a person did outranks what they said they do. When two people differ, keep both on the card. A card no interview touched keeps the evidence it had.
+Go through the notes finding by finding. Each one confirms a card, corrects it, or adds one, and becomes `user` evidence naming who (`user: p1, p3`). What a person did outranks what they said they do. When two people differ, keep both on the card. A card no interview touched keeps the evidence it had. An issue number beside a finding goes on its **Hurts** card.
 
 Done when every finding in every note is on the map or is one you can say why you left out.
 

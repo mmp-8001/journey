@@ -9,7 +9,7 @@ allowed-tools: Read(${CLAUDE_PLUGIN_ROOT}/skills/map/**) Bash(git status *) Bash
 
 Find where each journey stands and name **one** next step. Reading comes first: change nothing until the user agrees to the step you offer.
 
-The mapping itself belongs to `/journey:map`, which only the user can start. When that is the next step, give them the command to type. Do not do its steps here.
+The mapping itself belongs to `/journey:map` and the live interview to `/journey:interview`, which only the user can start. When one of them is the next step, give them the command to type. Do not do their steps here.
 
 ## Read the state
 
@@ -20,7 +20,7 @@ Run each `git` and `gh` command on its own, from the repo root: no `cd`, pipe or
 For each person:
 
 - **Status**: `status`, `commit` and `walked_on` in `persona.md`. `tracker` and `source` are in `docs/journeys/product.md`.
-- **Interviews**: how many `interviews/p<n>.md` there are. `t<n>.md` notes are tickets or reviews and do not count.
+- **Interviews**: how many `interviews/p<n>.md` there are. One with `status: running` or `status: partial` in its frontmatter does not count; say so if there is one. `t<n>.md` notes are tickets or reviews and do not count.
 - **Saved**: `git status --short -uall`, for the journey files and for app code.
 - **Issues**: the state of every issue number on a card in `map.canvas`. With `tracker: files`, read `status` in `issues/` instead. For an open one, look for a fix that is not merged yet: `gh pr list`, and `git log --all --oneline --grep "#<n>"`. If `gh` fails, say the issues were not checked and go on.
 - **Bugs with no issue**: **Hurts** cards (`s<stage>-hurts-<n>`) with `app` evidence and no number that are bugs as [`issues.md`](${CLAUDE_PLUGIN_ROOT}/skills/map/issues.md) defines them. Search open and closed issues (`gh issue list --state all --search`) before you call one unfiled. A card that is only awkward is a UX problem: it waits for the interviews.
@@ -30,13 +30,14 @@ For each person:
 
 The first line that is true is the one to do now. The others that are true go under **Later**.
 
-1. **Interview notes not committed.** Offer to check them for names, phone numbers and private details. They are not committed before that.
-2. **Journey files not committed.** Offer to commit them. If the change only records a fix whose code is not committed either, the two belong together: use line 3.
-3. **A card and its issue disagree**, such as a card marked fixed while the issue is open. If the fix is in uncommitted app code, the step is to finish it. Name the branch. Never commit app code. Leave other uncommitted app code out of the answer.
-4. **`draft`, or 3 or more `p` notes the map does not cite yet.** `/journey:map <person>`.
-5. **Bugs.** First offer to file the ones with no issue, worst first. Then name the open bug issues to fix; for one already fixed on another branch or pull request, the step is to merge it.
-6. **`waiting`, fewer than 3 `p` notes.** The next interview, [below](#the-next-interview).
-7. **`finished`.** The open issues, by grade; the first line of each is the command to paste. With none open and the app changed, `/journey:map <person>` refreshes the map.
+1. **An interview note still `running`.** `/journey:interview <person>` continues it or closes it.
+2. **Interview notes not committed.** Offer to check them for names, phone numbers and private details. They are not committed before that.
+3. **Journey files not committed.** Offer to commit them. If the change only records a fix whose code is not committed either, the two belong together: use line 4.
+4. **A card and its issue disagree**, such as a card marked fixed while the issue is open. If the fix is in uncommitted app code, the step is to finish it. Name the branch. Never commit app code. Leave other uncommitted app code out of the answer.
+5. **`draft`, or 3 or more `p` notes that count and the map does not cite yet.** `/journey:map <person>`.
+6. **Bugs.** First offer to file the ones with no issue, worst first. Then name the open bug issues to fix; for one already fixed on another branch or pull request, the step is to merge it.
+7. **`waiting`, fewer than 3 `p` notes that count.** The next interview, [below](#the-next-interview).
+8. **`finished`.** The open issues, by grade; the first line of each is the command to paste. With none open and the app changed, `/journey:map <person>` refreshes the map.
 
 If no line is true, say the journey is up to date.
 
@@ -62,8 +63,7 @@ When this is the step to do now, or the user asks for help with it, take from `i
 
 - who to find, and who does not count
 - a short invitation to send, in the interview language: how long it takes, that the app is tested and not them, and that no names are written down. Show it in the chat and do not save it
-- what to prepare that day, in order, with the commands
-- where the notes go
+- the command for the day, `/journey:interview <person>`: it prepares the app, shows one step at a time and saves the note. Say how long before the person arrives to start it
 
 If they cannot find three people:
 
