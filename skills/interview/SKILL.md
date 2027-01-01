@@ -12,7 +12,7 @@ A real person answers. The user sits with them, says the lines, and types what t
 
 **The note holds only what the user typed about this person.** Never answer for them, fill a gap, or suggest to the user what they might say. If nobody is there and the user wants to answer in their place, say that this would not be an interview, and stop.
 
-Write to the user in short, plain English. Every line to say aloud is in plain English too, whatever language the guide is in: translate it, and keep it as open as it was. Leave the guide as it is. Words on the app's own screen stay as the app shows them.
+Write to the user in short, plain English. Every line to say aloud, follow-ups too, is in the language `interviews` names in `product.md`, plain and spoken. If the user asks for the lines in another language, translate them and keep them as open as they were. Leave the guide as it is. Words on the app's own screen stay as the app shows them.
 
 ## Start
 
